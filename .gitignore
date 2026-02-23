@@ -1,0 +1,29 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Environment files (keep only examples)
+**/.env
+**/.env.local
+**/.env.*.local
+!**/.env.example
+
+# Node / Next
+**/node_modules/
+**/.next/
+**/coverage/
+
+# Python
+**/.venv/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.pytest_cache/
+**/.mypy_cache/
+
+# Runtime artifacts
+apps/api/data/
+apps/web/.git/
+*.log
+docs/demo-video.mp4

@@ -1,0 +1,37 @@
+services:
+  api:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile
+    container_name: clipsense-api
+    env_file:
+      - ./apps/api/.env
+    environment:
+      FCPXML_PATH_MAP_FROM: /app/data
+      FCPXML_PATH_MAP_TO: ${PWD}/apps/api/data
+      HOST_MEDIA_MAP_FROM: ${HOME}
+      HOST_MEDIA_MAP_TO: /host-home
+      # macOS users: uncomment to access external drives
+      # HOST_MEDIA_MAP_FROM_2: /Volumes
+      # HOST_MEDIA_MAP_TO_2: /host-volumes
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./apps/api/data:/app/data
+      - ${HOME}:/host-home:ro
+      # macOS users: uncomment to access external drives
+      # - /Volumes:/host-volumes:ro
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    container_name: clipsense-web
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    restart: unless-stopped
