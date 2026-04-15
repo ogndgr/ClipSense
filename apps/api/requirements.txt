@@ -1,6 +1,6 @@
 fastapi==0.129.0
 uvicorn[standard]==0.40.0
-python-multipart==0.0.22
+python-multipart==0.0.26
 pydantic-settings==2.13.0
 google-genai==1.63.0
 numpy==2.4.2
